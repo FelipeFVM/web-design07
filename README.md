@@ -1,1 +1,1 @@
-# web-design07
+Instituto Acadêmico Projeto de exemplo para atividade de Web Design.
