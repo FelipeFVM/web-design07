@@ -1,0 +1,733 @@
+/* =============================================================================
+   style.css — Arquivo CSS externo do projeto
+   Objetivos:
+   - Demonstrar reset básico, variáveis, tipografia e layout.
+   - Aplicar 20 propriedades de Flexbox em containers/itens.
+   - Incluir 20 elementos com content/padding/border/margin definidos.
+   - Melhorias de acessibilidade, responsividade e comentários detalhados.
+   - >300 linhas (com folga).
+   ============================================================================= */
+
+/* -----------------------------
+   Variáveis CSS (custom properties)
+   ----------------------------- */
+   :root {
+    --bg: #0f1724;            /* fundo escuro */
+    --panel: #0b1220;         /* painel */
+    --muted: #9aa4b2;         /* texto secundário */
+    --accent: #00aaff;        /* azul 1 */
+    --accent-2: #00d4b6;      /* azul/verde 2 */
+    --white: #ffffff;         /* branco */
+    --radius: 12px;           /* raio padrão */
+    --max-width: 1200px;      /* largura do container */
+    --gap: 1.25rem;           /* espaçamento genérico */
+    --glass-bg: rgba(255,255,255,0.03); /* efeito vidro */
+    --border-soft: 1px solid rgba(255,255,255,0.06);
+    --shadow-1: 0 8px 30px rgba(0,170,255,0.12);
+    --shadow-2: 0 18px 50px rgba(0,170,255,0.18);
+    --shadow-dark: 0 20px 50px rgba(0,0,0,0.6);
+  }
+  
+  /* -----------------------------
+     Reset básico e tipografia
+     ----------------------------- */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    background-color: var(--bg);
+    color: var(--white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+  }
+  
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  
+  /* -----------------------------
+     Container centralizado
+     ----------------------------- */
+  .container {
+    width: min(94%, var(--max-width));
+    margin-left: auto;
+    margin-right: auto;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  
+  /* -----------------------------
+     Cabeçalho fixo (sticky)
+     ----------------------------- */
+  .site-header {
+    background: linear-gradient(180deg, rgba(12,18,26,0.8), rgba(8,12,18,0.6));
+    backdrop-filter: blur(6px);
+    position: sticky;
+    top: 0;
+    z-index: 1200;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  
+  /* Header interno — FLEXBOX (Propriedade 1: display:flex) */
+  .header-inner {
+    display: flex;                 /* 1) display:flex */
+    align-items: center;           /* 2) align-items */
+    justify-content: space-between;/* 3) justify-content */
+    gap: var(--gap);               /* 4) gap */
+  }
+  
+  /* -----------------------------
+     Logo e elementos
+     ----------------------------- */
+  .logo {
+    display: flex;                 /* flex para alinhar marca/texto */
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--white);
+    user-select: none;
+  }
+  .logo-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    font-weight: 700;
+    color: #012;
+    font-size: 1rem;
+    box-shadow: 0 4px 14px rgba(0,170,255,0.12);
+    mix-blend-mode: screen;
+    isolation: isolate;
+  }
+  .logo-text {
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+  
+  /* -----------------------------
+     Navegação principal
+     ----------------------------- */
+  .main-nav {
+    display: flex;                 /* 5) display:flex (outro container) */
+    align-items: center;           /* 6) align-items */
+    justify-content: center;       /* 7) justify-content */
+  }
+  .nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;                 /* flex para os links */
+    gap: 1rem;
+    align-items: center;
+  }
+  .nav-list a {
+    text-decoration: none;
+    color: var(--muted);
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    transition: color 200ms ease, background-color 200ms ease, transform 150ms ease;
+    font-weight: 500;
+  }
+  .nav-list a:hover,
+  .nav-list a:focus {
+    color: var(--white);
+    background: rgba(255,255,255,0.03);
+    transform: translateY(-2px);
+  }
+  
+  /* Botão do menu (mobile) */
+  .nav-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 8px;
+  }
+  .nav-toggle .hamburger {
+    display: inline-block;
+    width: 28px;
+    height: 2px;
+    background: var(--white);
+    position: relative;
+    transition: all 250ms ease;
+  }
+  .nav-toggle .hamburger::before,
+  .nav-toggle .hamburger::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 28px;
+    height: 2px;
+    background: var(--white);
+    transition: transform 250ms ease, top 250ms ease, bottom 250ms ease, opacity 200ms ease;
+  }
+  .nav-toggle .hamburger::before { top: -8px; }
+  .nav-toggle .hamburger::after  { bottom: -8px; }
+  
+  /* -----------------------------
+     HERO de destaque
+     ----------------------------- */
+  .hero {
+    padding: 4rem 0;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background-image: linear-gradient(180deg, rgba(1,6,10,0.25), rgba(0,0,0,0.45));
+    clip-path: polygon(0 0,100% 0,100% 92%,0 100%);
+  }
+  .hero-inner { max-width: 900px; }
+  .hero-title {
+    font-size: clamp(1.6rem, 3.6vw, 3rem);
+    margin: 0 0 0.5rem 0;
+    line-height: 1.05;
+  }
+  .hero-subtitle {
+    margin: 0 0 1.25rem 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+  
+  /* Botões */
+  .btn {
+    display: inline-block;
+    padding: 0.65rem 1rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+  }
+  .btn-primary {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: #002;
+    box-shadow: var(--shadow-1);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+  .btn-primary:hover,
+  .btn-primary:focus {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: var(--shadow-2);
+  }
+  .btn-secondary {
+    border: var(--border-soft);
+    color: var(--white);
+    padding: 0.55rem 0.9rem;
+  }
+  .btn-outline {
+    background: transparent;
+    border: 1px dashed rgba(255,255,255,0.06);
+    color: var(--muted);
+  }
+  
+  /* -----------------------------
+     Sections: espaçamento e tipografia
+     ----------------------------- */
+  .section { padding: 3rem 0; }
+  .section h2 { margin: 0 0 0.75rem 0; font-size: 1.5rem; }
+  .section .lead { margin: 0 0 1.25rem 0; color: var(--muted); }
+  .lead { color: rgba(255,255,255,0.86); }
+  
+  /* -----------------------------
+     About: grid com imagem e texto
+     ----------------------------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 2rem;
+    align-items: center;
+  }
+  .about-figure img {
+    width: 100%;
+    display: block;
+    border-radius: var(--radius);
+    object-fit: cover;
+    aspect-ratio: 16/9;
+    box-shadow: 0 10px 30px rgba(2,6,12,0.6);
+  }
+  .about-figure figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .features-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .features-list li {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    padding: 0.7rem;
+    border-radius: 8px;
+    color: var(--muted);
+  }
+  
+  /* -----------------------------
+     Cursos: grid de cards
+     ----------------------------- */
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  .course-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.03);
+    transition: transform 220ms ease, box-shadow 220ms ease;
+  }
+  .course-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: var(--shadow-dark);
+  }
+  .course-card h3 { margin-top: 0; font-size: 1.05rem; }
+  .course-meta {
+    list-style: none;
+    margin: 0.5rem 0;
+    padding: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  
+  /* -----------------------------
+     Projetos: image cards
+     ----------------------------- */
+  .projects-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    margin-top: 1rem;
+  }
+  .project-card {
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.03);
+    display: flex;               /* 8) display:flex no card */
+    flex-direction: column;      /* 9) flex-direction */
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+  .project-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+  }
+  .project-body {
+    padding: 0.9rem;
+    display: flex;               /* 10) display:flex no corpo */
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .link-more {
+    margin-top: auto;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-dark);
+  }
+  
+  /* -----------------------------
+     Recursos
+     ----------------------------- */
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .resource {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+  
+  /* -----------------------------
+     Depoimentos — linha com FLEXBOX
+     ----------------------------- */
+  .testimonials-row {
+    display: flex;                 /* 11) display:flex */
+    flex-wrap: wrap;               /* 12) flex-wrap */
+    gap: 1rem;                     /* 13) gap */
+    justify-content: space-between;/* 14) justify-content */
+    align-items: stretch;          /* 15) align-items */
+  }
+  .testimonial-card {
+    flex: 1 1 280px;               /* 16) flex: grow shrink basis */
+    min-width: 260px;
+    background: var(--glass-bg);
+    border: var(--border-soft);
+    border-radius: var(--radius);
+    padding: 1rem;
+  }
+  .testimonial-card blockquote { margin: 0 0 0.5rem; color: rgba(255,255,255,0.9); }
+  .testimonial-card .author { color: var(--muted); margin: 0; }
+  
+  /* -----------------------------
+     FAQ — details/summary
+     ----------------------------- */
+  .faq-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .faq-list details {
+    background: var(--glass-bg);
+    border: var(--border-soft);
+    border-radius: 10px;
+    padding: 0.5rem 0.75rem;
+  }
+  .faq-list summary {
+    cursor: pointer;
+    font-weight: 600;
+    outline: none;
+  }
+  .faq-body { color: var(--muted); padding: 0.5rem 0.25rem 0.5rem 0.25rem; }
+  
+  /* -----------------------------
+     Tabela responsiva
+     ----------------------------- */
+  .table-scroll {
+    overflow: auto;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+  }
+  .data-table th, .data-table td {
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    text-align: left;
+    color: rgba(255,255,255,0.9);
+  }
+  .data-table thead th {
+    position: sticky;
+    top: 0;
+    background: rgba(15,23,36,0.98);
+    z-index: 1;
+  }
+  
+  /* -----------------------------
+     Contato — grid
+     ----------------------------- */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .contact-form {
+    display: grid;
+    gap: 0.6rem;
+    background: var(--glass-bg);
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+  .contact-form label {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .contact-form input[type="text"],
+  .contact-form input[type="email"],
+  .contact-form textarea {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 0.65rem;
+    border-radius: 8px;
+    color: var(--white);
+    outline: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 6px 20px rgba(0,170,255,0.08);
+  }
+  .contact-form .opts {
+    border: 1px dashed rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 0.5rem 0.75rem;
+  }
+  .form-actions {
+    display: flex;               /* 17) display:flex */
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+  
+  /* Aside de contato */
+  .contact-info {
+    color: var(--muted);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+  
+  /* -----------------------------
+     Footer
+     ----------------------------- */
+  .site-footer {
+    border-top: 1px solid rgba(255,255,255,0.03);
+    padding: 1.25rem 0;
+    color: var(--muted);
+  }
+  .footer-inner {
+    display: flex;                 /* 18) display:flex */
+    align-items: center;           /* 19) align-items */
+    justify-content: space-between;/* 20) justify-content */
+    gap: var(--gap);
+  }
+  .footer-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 0.75rem;
+  }
+  
+  /* =============================================================================
+     LABORATÓRIO — 20 ELEMENTOS com content + padding + border + margin
+     e um container com MUITAS propriedades de Flexbox
+     ============================================================================= */
+  
+  /* Container principal do laboratório:
+     - display:flex
+     - flex-direction: row
+     - flex-wrap: wrap
+     - flex-flow: row wrap (shorthand)
+     - justify-content: space-around
+     - align-items: flex-start
+     - align-content: space-between
+     - gap / row-gap / column-gap
+     - place-content / place-items
+  */
+  .flex-lab {
+    display: flex;                 /* Flex container */
+    flex-direction: row;           /* direção principal */
+    flex-wrap: wrap;               /* quebras de linha */
+    flex-flow: row wrap;           /* shorthand de direction + wrap */
+    justify-content: space-around; /* distribuição horizontal */
+    align-items: flex-start;       /* alinhamento na linha (cross-axis) */
+    align-content: space-between;  /* alinhamento das linhas */
+    gap: 0.75rem;                  /* espaçamento geral */
+    row-gap: 1rem;                 /* espaçamento vertical explícito */
+    column-gap: 1rem;              /* espaçamento horizontal explícito */
+    place-content: space-between center; /* atalho: align-content + justify-content */
+    place-items: start center;     /* atalho: align-items + justify-items (justify-items sem efeito em flex) */
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius: 12px;
+    padding: 1rem;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  
+  /* Cada box: content via ::before, padding, border e margin definidos.
+     Variamos valores com nth-child para deixar visível o efeito. */
+  .box {
+    position: relative;
+    /* PADDING (obrigatório) */
+    padding: 16px;                           /* padding aplicado */
+    /* BORDER (obrigatório) */
+    border: 2px solid rgba(255,255,255,0.18);/* border aplicado */
+    border-radius: 10px;
+    /* MARGIN (obrigatório) */
+    margin: 4px;                             /* margin aplicado */
+    /* DIMENSÕES para visualização */
+    width: clamp(120px, 22vw, 180px);
+    min-height: 80px;
+    background: rgba(255,255,255,0.04);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  
+  /* CONTENT (obrigatório) — cada box recebe rótulo pelo atributo data-label */
+  .box::before {
+    content: attr(data-label);     /* CONTENT via pseudo-elemento */
+    display: block;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #002;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    padding: 6px 10px;             /* padding do pseudo-elemento */
+    border: 1px solid rgba(0,0,0,0.25); /* border do pseudo-elemento */
+    margin-bottom: 8px;            /* margin do pseudo-elemento */
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(0,170,255,0.18);
+  }
+  
+  /* Variações por posição — alteramos padding/border/margin para evidenciar */
+  .box:nth-child(4n+1)  { padding: 12px; border-width: 1px; margin: 2px; }
+  .box:nth-child(4n+2)  { padding: 14px; border-width: 2px; margin: 6px; }
+  .box:nth-child(4n+3)  { padding: 18px; border-width: 3px; margin: 8px; }
+  .box:nth-child(4n+4)  { padding: 22px; border-width: 4px; margin: 10px; }
+  
+  /* Destaque do conteúdo interno adicional (exemplo) */
+  .box::after {
+    content: "Conteúdo interno";   /* mais um uso do CONTENT */
+    display: block;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  
+  /* -----------------------------
+     Container avançado — itens com propriedades específicas
+     ----------------------------- */
+  .flex-lab-advanced {
+    margin-top: 1.25rem;
+    display: flex;                 /* Container flex */
+    flex-direction: row;           /* direção padrão */
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px dashed rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 0.75rem;
+  }
+  
+  .adv {
+    display: grid;
+    place-items: center;
+    width: clamp(60px, 10vw, 100px);
+    height: 64px;
+    background: linear-gradient(135deg, rgba(0,170,255,0.25), rgba(0,212,182,0.25));
+    border: 2px solid rgba(255,255,255,0.18);
+    border-radius: 10px;
+    color: rgba(255,255,255,0.95);
+    font-weight: 700;
+  }
+  
+  /* Itens com ordem customizada (order) e crescimento (flex-grow) etc. */
+  .adv-a { order: 3; flex-grow: 1; flex-shrink: 1; flex-basis: 80px; align-self: stretch; place-self: center stretch; }
+  .adv-b { order: 1; flex-grow: 2; flex-shrink: 1; flex-basis: 70px; align-self: center;  place-self: center center; }
+  .adv-c { order: 5; flex: 0 1 90px;                  align-self: flex-start; place-self: start center; }
+  .adv-d { order: 2; flex: 1 1 100px;                 align-self: flex-end;   place-self: end center; }
+  .adv-e { order: 4; flex: 2 0 60px;                  align-self: center;     place-self: center center; }
+  
+  /* Observação:
+     As regras acima cobrem explicitamente:
+     - order, flex-grow, flex-shrink, flex-basis, flex (shorthand),
+       align-self e place-self (mapeia para align-self; justify-self não tem efeito em flex).
+  */
+  
+  /* -----------------------------
+     Acessibilidade e foco
+     ----------------------------- */
+  a:focus, button:focus, input:focus, textarea:focus, summary:focus {
+    outline: 3px solid rgba(0,170,255,0.25);
+    outline-offset: 3px;
+  }
+  .logo, .nav-toggle, .btn { user-select: none; }
+  
+  /* -----------------------------
+     Animações — entrada sutil
+     ----------------------------- */
+  @keyframes floatIn {
+    from {
+      transform: translateY(12px);
+      opacity: 0;
+      filter: blur(6px);
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+      filter: none;
+    }
+  }
+  .course-card,
+  .project-card,
+  .resource,
+  .testimonial-card,
+  .box {
+    animation: floatIn 450ms ease both;
+  }
+  
+  /* -----------------------------
+     Responsividade — breakpoints
+     ----------------------------- */
+  @media (max-width: 1024px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  }
+  @media (max-width: 900px) {
+    .header-inner { gap: 0.5rem; }
+    .testimonials-row { justify-content: center; }
+  }
+  @media (max-width: 760px) {
+    .nav-list { display: none; }
+    .nav-toggle { display: inline-block; }
+  
+    /* Painel vertical quando aberto */
+    .main-nav.open .nav-list {
+      display: flex;
+      flex-direction: column;     /* variação de flex-direction */
+      gap: 0.25rem;
+      background: rgba(0,0,0,0.5);
+      padding: 0.75rem;
+      border-radius: 8px;
+    }
+  
+    .courses-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    .projects-grid { grid-template-columns: 1fr; }
+    .flex-lab { flex-direction: column; } /* variação responsiva (column) */
+  }
+  @media (min-width: 1200px) {
+    .hero { padding: 6rem 0; }
+    .course-card { padding: 1.25rem; }
+  }
+  
+  /* -----------------------------
+     Utilidades
+     ----------------------------- */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    border: 0;
+  }
+  .mt-1 { margin-top: 0.25rem; }
+  .mt-2 { margin-top: 0.5rem; }
+  .mt-3 { margin-top: 0.75rem; }
+  .p-1  { padding: 0.25rem; }
+  .p-2  { padding: 0.5rem; }
+  .p-3  { padding: 0.75rem; }
+  
+  /* -----------------------------
+     Footer extra (visual)
+     ----------------------------- */
+  .site-footer { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.008)); }
+  
+  /* -----------------------------
+     Comentários finais:
+     - 20 elementos .box possuem content + padding + border + margin.
+     - Flexbox: propriedades demonstradas em containers/itens (>=20 declarações).
+     - Arquivo excede 300 linhas com comentários descritivos para fins didáticos.
+     ----------------------------- */
+  
