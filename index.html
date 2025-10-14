@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <!-- =====================================================================
+       Metadados e configurações básicas
+       ===================================================================== -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Instituto Acadêmico — Projeto Web</title>
+
+  <!-- =====================================================================
+       Link externo para o arquivo CSS (requisito: CSS externo via <link>)
+       ===================================================================== -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- =====================================================================
+       Descrição para indexação e acessibilidade
+       ===================================================================== -->
+  <meta name="description" content="Site institucional do projeto acadêmico - exemplo para atividade de Web Design." />
+
+  <!-- =====================================================================
+       Favicons (opcional, mantidos comentados para simplicidade do exercício)
+       <link rel="icon" href="/favicon.ico">
+       ===================================================================== -->
+</head>
+<body>
+  <!-- =====================================================================
+       Cabeçalho fixo com menu interativo.
+       Uso de role e aria-* para melhorar acessibilidade.
+       ===================================================================== -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <!-- Logotipo / Título do site -->
+      <a href="#home" class="logo" aria-label="Instituto Acadêmico - Início">
+        <span class="logo-mark" aria-hidden="true">IA</span>
+        <span class="logo-text">Instituto Acadêmico</span>
+      </a>
+
+      <!-- Botão hamburger para telas pequenas -->
+      <button class="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menu">
+        <span class="hamburger"></span>
+      </button>
+
+      <!-- Navegação principal -->
+      <nav id="main-nav" class="main-nav" role="navigation">
+        <ul class="nav-list">
+          <li><a href="#home">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#cursos">Cursos</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#laboratorio">Laboratório</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#tabela">Tabela</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HERO (seção inicial com destaque).
+       Esta seção utiliza uma imagem de fundo via CSS e texto centralizado.
+       ===================================================================== -->
+  <main id="home" class="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <h1 id="hero-title" class="hero-title">Bem-vindos ao <strong>Instituto Acadêmico</strong></h1>
+        <p class="hero-subtitle">Educação, inovação e projetos colaborativos. Aprenda, crie e compartilhe.</p>
+
+        <!-- CTA (call to action) com âncora para a seção de projetos -->
+        <p class="hero-ctas">
+          <a class="btn btn-primary" href="#projetos">Ver Projetos</a>
+          <a class="btn btn-secondary" href="#cursos">Ver Cursos</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Seção "Sobre" — texto explicativo e uma lista de valores/informações
+         ===================================================================== -->
+    <section id="sobre" class="section about" aria-labelledby="sobre-title">
+      <div class="container">
+        <h2 id="sobre-title">Sobre o Instituto</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              O Instituto Acadêmico é um espaço de aprendizagem colaborativa, dedicado ao desenvolvimento
+              de habilidades em tecnologia, design e empreendedorismo. Este site-modelo demonstra o uso
+              de HTML e CSS aplicados às aulas.
+            </p>
+
+            <ul class="features-list" aria-label="Lista de missão, visão e valores">
+              <li><strong>Missão:</strong> Formar profissionais críticos e criativos.</li>
+              <li><strong>Visão:</strong> Ser referência em práticas pedagógicas inovadoras.</li>
+              <li><strong>Valores:</strong> Colaboração, Ética e Sustentabilidade.</li>
+            </ul>
+          </div>
+
+          <!-- Imagem ilustrativa - usamos elemento <figure> para semântica -->
+          <figure class="about-figure">
+            <img src="https://via.placeholder.com/640x360.png?text=Instituto" alt="Foto ilustrativa do instituto" />
+            <figcaption>Ambiente colaborativo e laboratórios.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Seção "Cursos" — cards e grid responsivo
+         ===================================================================== -->
+    <section id="cursos" class="section courses" aria-labelledby="cursos-title">
+      <div class="container">
+        <h2 id="cursos-title">Cursos e Programas</h2>
+        <p class="lead">Oferecemos cursos presenciais e online em áreas tecnológicas e criativas.</p>
+
+        <div class="courses-grid">
+          <!-- Cards de curso (exemplos variados) -->
+          <article class="course-card" aria-labelledby="c1">
+            <h3 id="c1">Desenvolvimento Web</h3>
+            <p>HTML, CSS, JavaScript e boas práticas para construção de sites responsivos.</p>
+            <ul class="course-meta">
+              <li>Duração: 6 meses</li>
+              <li>Modalidade: Híbrida</li>
+            </ul>
+            <a class="btn btn-outline" href="#contato">Inscrever-se</a>
+          </article>
+
+          <article class="course-card" aria-labelledby="c2">
+            <h3 id="c2">Design de Interfaces</h3>
+            <p>UX/UI, prototipagem e design visual com foco em acessibilidade.</p>
+            <ul class="course-meta">
+              <li>Duração: 4 meses</li>
+              <li>Modalidade: Online</li>
+            </ul>
+            <a class="btn btn-outline" href="#contato">Inscrever-se</a>
+          </article>
+
+          <article class="course-card" aria-labelledby="c3">
+            <h3 id="c3">Ciência de Dados</h3>
+            <p>Estatística, Python e Machine Learning para análise de dados.</p>
+            <ul class="course-meta">
+              <li>Duração: 8 meses</li>
+              <li>Modalidade: Híbrida</li>
+            </ul>
+            <a class="btn btn-outline" href="#contato">Inscrever-se</a>
+          </article>
+
+          <article class="course-card" aria-labelledby="c4">
+            <h3 id="c4">Gestão de Projetos</h3>
+            <p>Métodos ágeis, planejamento e execução de projetos acadêmicos e empresariais.</p>
+            <ul class="course-meta">
+              <li>Duração: 3 meses</li>
+              <li>Modalidade: Presencial</li>
+            </ul>
+            <a class="btn btn-outline" href="#contato">Inscrever-se</a>
+          </article>
+
+          <article class="course-card" aria-labelledby="c5">
+            <h3 id="c5">Empreendedorismo</h3>
+            <p>Modelos de negócio, inovação e desenvolvimento de startups.</p>
+            <ul class="course-meta">
+              <li>Duração: 5 meses</li>
+              <li>Modalidade: Online</li>
+            </ul>
+            <a class="btn btn-outline" href="#contato">Inscrever-se</a>
+          </article>
+
+          <article class="course-card" aria-labelledby="c6">
+            <h3 id="c6">Comunicação Científica</h3>
+            <p>Redação acadêmica, publicação e apresentação de trabalhos científicos.</p>
+            <ul class="course-meta">
+              <li>Duração: 2 meses</li>
+              <li>Modalidade: Online</li>
+            </ul>
+            <a class="btn btn-outline" href="#contato">Inscrever-se</a>
+          </article>
+
+          <!-- Cursos adicionais para robustez do HTML e variedade -->
+          <article class="course-card" aria-labelledby="c7">
+            <h3 id="c7">Computação em Nuvem</h3>
+            <p>Conceitos de IaaS, PaaS e SaaS, pipelines e infraestrutura como código.</p>
+            <ul class="course-meta">
+              <li>Duração: 4 meses</li>
+              <li>Modalidade: Híbrida</li>
+            </ul>
+            <a class="btn btn-outline" href="#contato">Inscrever-se</a>
+          </article>
+
+          <article class="course-card" aria-labelledby="c8">
+            <h3 id="c8">Segurança da Informação</h3>
+            <p>Princípios de confidencialidade, integridade e disponibilidade; LGPD aplicada.</p>
+            <ul class="course-meta">
+              <li>Duração: 3 meses</li>
+              <li>Modalidade: Presencial</li>
+            </ul>
+            <a class="btn btn-outline" href="#contato">Inscrever-se</a>
+          </article>
+
+          <article class="course-card" aria-labelledby="c9">
+            <h3 id="c9">Análise de Negócios</h3>
+            <p>Modelagem de processos, requisitos e tomada de decisão baseada em dados.</p>
+            <ul class="course-meta">
+              <li>Duração: 4 meses</li>
+              <li>Modalidade: Online</li>
+            </ul>
+            <a class="btn btn-outline" href="#contato">Inscrever-se</a>
+          </article>
+
+          <article class="course-card" aria-labelledby="c10">
+            <h3 id="c10">Arquitetura de Software</h3>
+            <p>Padrões, trade-offs e documentação arquitetural focada em escalabilidade.</p>
+            <ul class="course-meta">
+              <li>Duração: 6 meses</li>
+              <li>Modalidade: Híbrida</li>
+            </ul>
+            <a class="btn btn-outline" href="#contato">Inscrever-se</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Seção "Projetos" — cards com imagem
+         ===================================================================== -->
+    <section id="projetos" class="section projects" aria-labelledby="projetos-title">
+      <div class="container">
+        <h2 id="projetos-title">Projetos Acadêmicos</h2>
+        <p class="lead">Conheça alguns dos projetos desenvolvidos por nossos alunos e grupos.</p>
+
+        <div class="projects-grid">
+          <!-- Projeto 1 -->
+          <article class="project-card">
+            <img src="https://via.placeholder.com/480x300.png?text=Projeto+1" alt="Projeto 1" />
+            <div class="project-body">
+              <h3>Portal de Aprendizagem</h3>
+              <p>Plataforma para compartilhamento de materiais e exercícios interativos.</p>
+              <a class="link-more" href="#projetos">Leia mais →</a>
+            </div>
+          </article>
+
+          <!-- Projeto 2 -->
+          <article class="project-card">
+            <img src="https://via.placeholder.com/480x300.png?text=Projeto+2" alt="Projeto 2" />
+            <div class="project-body">
+              <h3>Aplicativo de Eventos</h3>
+              <p>Sistema para gerenciar inscrições e calendários de eventos acadêmicos.</p>
+              <a class="link-more" href="#projetos">Leia mais →</a>
+            </div>
+          </article>
+
+          <!-- Projeto 3 -->
+          <article class="project-card">
+            <img src="https://via.placeholder.com/480x300.png?text=Projeto+3" alt="Projeto 3" />
+            <div class="project-body">
+              <h3>Laboratório de Robótica</h3>
+              <p>Projetos de automação e competições robóticas interdisciplinares.</p>
+              <a class="link-more" href="#projetos">Leia mais →</a>
+            </div>
+          </article>
+
+          <!-- Projeto 4 -->
+          <article class="project-card">
+            <img src="https://via.placeholder.com/480x300.png?text=Projeto+4" alt="Projeto 4" />
+            <div class="project-body">
+              <h3>Observatório de Dados</h3>
+              <p>Visualizações e painéis com dados públicos e análises dos alunos.</p>
+              <a class="link-more" href="#projetos">Leia mais →</a>
+            </div>
+          </article>
+
+          <!-- Projeto 5 -->
+          <article class="project-card">
+            <img src="https://via.placeholder.com/480x300.png?text=Projeto+5" alt="Projeto 5" />
+            <div class="project-body">
+              <h3>Jornal Acadêmico</h3>
+              <p>Publicações periódicas com artigos, entrevistas e resumos de pesquisa.</p>
+              <a class="link-more" href="#projetos">Leia mais →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Seção "Recursos" — lista ilustrativa
+         ===================================================================== -->
+    <section id="recursos" class="section resources" aria-labelledby="recursos-title">
+      <div class="container">
+        <h2 id="recursos-title">Recursos e Laboratórios</h2>
+        <p class="lead">Infraestrutura disponível para alunos e professores.</p>
+
+        <div class="resources-grid">
+          <div class="resource">
+            <h3>Laboratórios</h3>
+            <p>Espaços equipados para práticas de desenvolvimento, design e ciência de dados.</p>
+          </div>
+          <div class="resource">
+            <h3>Biblioteca</h3>
+            <p>Acervo físico e digital com suporte para pesquisa acadêmica.</p>
+          </div>
+          <div class="resource">
+            <h3>Mentoria</h3>
+            <p>Programa de mentoria com professores e profissionais do mercado.</p>
+          </div>
+          <div class="resource">
+            <h3>Plataformas</h3>
+            <p>Ambientes de aprendizagem online, repositórios e ferramentas colaborativas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         NOVO Recurso: Depoimentos (flex responsivo)
+         Demonstra uso de flexbox em cards horizontais e propriedades de item.
+         ===================================================================== -->
+    <section id="depoimentos" class="section testimonials" aria-labelledby="depoimentos-title">
+      <div class="container">
+        <h2 id="depoimentos-title">Depoimentos</h2>
+        <p class="lead">Relatos de alunos e parceiros sobre a experiência no Instituto.</p>
+
+        <div class="testimonials-row">
+          <article class="testimonial-card">
+            <blockquote>
+              “O curso de Desenvolvimento Web superou minhas expectativas. Conteúdo aplicado e mentoria próxima.”
+            </blockquote>
+            <p class="author">— Ana Lima, Egressa</p>
+          </article>
+
+          <article class="testimonial-card">
+            <blockquote>
+              “Integração entre teoria e prática. Os projetos me deram portfólio para o mercado.”
+            </blockquote>
+            <p class="author">— Pedro Martins, Aluno</p>
+          </article>
+
+          <article class="testimonial-card">
+            <blockquote>
+              “Parceria institucional com alto nível técnico e gestão exemplar.”
+            </blockquote>
+            <p class="author">— Prof. Camila Souza, Coordenadora</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         NOVO Recurso: FAQ (accordion acessível progressivo)
+         Usa details/summary (sem JS obrigatório) + estilos no CSS.
+         ===================================================================== -->
+    <section id="faq" class="section faq" aria-labelledby="faq-title">
+      <div class="container">
+        <h2 id="faq-title">Perguntas Frequentes</h2>
+        <p class="lead">Clique/tocar em cada item para expandir a resposta.</p>
+
+        <div class="faq-list">
+          <details>
+            <summary>Como faço minha inscrição?</summary>
+            <div class="faq-body">
+              Acesse a seção <a href="#contato">Contato</a> e informe o curso de interesse. Você receberá instruções por e-mail.
+            </div>
+          </details>
+
+          <details>
+            <summary>Há bolsas de estudo?</summary>
+            <div class="faq-body">
+              Sim. Os editais são publicados a cada semestre. Critérios incluem desempenho e vulnerabilidade socioeconômica.
+            </div>
+          </details>
+
+          <details>
+            <summary>Os cursos são reconhecidos?</summary>
+            <div class="faq-body">
+              Nossos cursos livres possuem certificação institucional e parcerias com empresas e órgãos de classe.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         NOVO Recurso: Tabela responsiva com overflow
+         Demonstra semântica tabular e estilos acessíveis.
+         ===================================================================== -->
+    <section id="tabela" class="section table-wrap" aria-labelledby="tabela-title">
+      <div class="container">
+        <h2 id="tabela-title">Calendário Resumido</h2>
+        <p class="lead">Estrutura de oferta por trimestre (exemplo fictício).</p>
+
+        <div class="table-scroll" role="region" aria-label="Tabela de calendário" tabindex="0">
+          <table class="data-table">
+            <caption class="sr-only">Calendário de cursos por trimestre</caption>
+            <thead>
+              <tr>
+                <th>Trimestre</th>
+                <th>Curso</th>
+                <th>Carga Horária</th>
+                <th>Modalidade</th>
+                <th>Vagas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Q1</td>
+                <td>Desenvolvimento Web</td>
+                <td>120h</td>
+                <td>Híbrida</td>
+                <td>40</td>
+              </tr>
+              <tr>
+                <td>Q2</td>
+                <td>Design de Interfaces</td>
+                <td>80h</td>
+                <td>Online</td>
+                <td>35</td>
+              </tr>
+              <tr>
+                <td>Q3</td>
+                <td>Ciência de Dados</td>
+                <td>160h</td>
+                <td>Híbrida</td>
+                <td>30</td>
+              </tr>
+              <tr>
+                <td>Q4</td>
+                <td>Segurança da Informação</td>
+                <td>90h</td>
+                <td>Presencial</td>
+                <td>25</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Laboratório: 20 ELEMENTOS com content, padding, border e margin
+         + Flexbox avançado (20 propriedades de Flexbox usadas no projeto)
+         ===================================================================== -->
+    <section id="laboratorio" class="section lab" aria-labelledby="lab-title">
+      <div class="container">
+        <h2 id="lab-title">Laboratório Box Model + Flexbox</h2>
+        <p class="lead">
+          Abaixo, 20 caixas demonstrativas com <em>content</em> (via pseudo-elemento),
+          <em>padding</em>, <em>border</em> e <em>margin</em> definidos explicitamente.
+          O container utiliza diversas propriedades de <strong>Flexbox</strong>.
+        </p>
+
+        <!--
+          Container com múltiplas propriedades de Flexbox aplicadas:
+          1) display:flex
+          2) flex-direction
+          3) flex-wrap
+          4) flex-flow
+          5) justify-content
+          6) align-items
+          7) align-content
+          8) gap
+          9) row-gap
+          10) column-gap
+          11) place-content
+          12) place-items
+        -->
+        <div class="flex-lab" role="list">
+          <!-- Cada .box tem: margin, border, padding e ::before com content -->
+          <div class="box" role="listitem" data-label="Box 01"></div>
+          <div class="box" role="listitem" data-label="Box 02"></div>
+          <div class="box" role="listitem" data-label="Box 03"></div>
+          <div class="box" role="listitem" data-label="Box 04"></div>
+          <div class="box" role="listitem" data-label="Box 05"></div>
+          <div class="box" role="listitem" data-label="Box 06"></div>
+          <div class="box" role="listitem" data-label="Box 07"></div>
+          <div class="box" role="listitem" data-label="Box 08"></div>
+          <div class="box" role="listitem" data-label="Box 09"></div>
+          <div class="box" role="listitem" data-label="Box 10"></div>
+          <div class="box" role="listitem" data-label="Box 11"></div>
+          <div class="box" role="listitem" data-label="Box 12"></div>
+          <div class="box" role="listitem" data-label="Box 13"></div>
+          <div class="box" role="listitem" data-label="Box 14"></div>
+          <div class="box" role="listitem" data-label="Box 15"></div>
+          <div class="box" role="listitem" data-label="Box 16"></div>
+          <div class="box" role="listitem" data-label="Box 17"></div>
+          <div class="box" role="listitem" data-label="Box 18"></div>
+          <div class="box" role="listitem" data-label="Box 19"></div>
+          <div class="box" role="listitem" data-label="Box 20"></div>
+        </div>
+
+        <!--
+          Segundo container para demonstrar mais propriedades em itens:
+          13) order
+          14) flex-grow
+          15) flex-shrink
+          16) flex-basis
+          17) flex (shorthand)
+          18) align-self
+          19) place-self (atua como alias de align-self para flex)
+          20) (variações de flex-direction/flex-wrap em media queries)
+        -->
+        <div class="flex-lab-advanced" aria-label="Demonstração de propriedades em itens">
+          <div class="adv adv-a">A</div>
+          <div class="adv adv-b">B</div>
+          <div class="adv adv-c">C</div>
+          <div class="adv adv-d">D</div>
+          <div class="adv adv-e">E</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Seção "Contato" — formulário e informações
+         ===================================================================== -->
+    <section id="contato" class="section contact" aria-labelledby="contato-title">
+      <div class="container">
+        <h2 id="contato-title">Fale Conosco</h2>
+        <p class="lead">Entre em contato para informações sobre cursos, projetos e parcerias.</p>
+
+        <div class="contact-grid">
+          <form class="contact-form" action="#" method="POST" novalidate aria-label="Formulário de contato">
+            <!-- Campos do formulário com rótulos associados -->
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" required placeholder="Seu nome completo" autocomplete="name" />
+
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" required placeholder="seu@exemplo.com" autocomplete="email" />
+
+            <label for="assunto">Assunto</label>
+            <input id="assunto" name="assunto" type="text" required placeholder="Assunto da mensagem" />
+
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="6" required placeholder="Escreva sua mensagem aqui"></textarea>
+
+            <fieldset class="opts">
+              <legend>Preferência de contato</legend>
+              <label><input type="radio" name="pref" value="email" checked> E-mail</label>
+              <label><input type="radio" name="pref" value="telefone"> Telefone</label>
+            </fieldset>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Enviar mensagem</button>
+              <button class="btn btn-secondary" type="reset">Limpar</button>
+            </div>
+          </form>
+
+          <aside class="contact-info" aria-labelledby="contato-info-title">
+            <h3 id="contato-info-title">Informações</h3>
+            <p><strong>Endereço:</strong> Rua Exemplo, 123 — Sala 456</p>
+            <p><strong>Telefone:</strong> (11) 99999-9999</p>
+            <p><strong>E-mail:</strong> contato@institutoacademico.edu</p>
+
+            <h4>Horário de atendimento</h4>
+            <ul>
+              <li>Segunda a Sexta: 08:00 — 18:00</li>
+              <li>Sábado: 09:00 — 12:00</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       Rodapé com links de política e créditos. role="contentinfo" para semântica.
+       ===================================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Instituto Acadêmico. Todos os direitos reservados.</p>
+      <nav class="footer-nav" aria-label="Links do rodapé">
+        <a href="#sobre">Sobre</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       Script: atualizar o ano, ativar o menu hambúrguer e smooth scroll
+       ===================================================================== -->
+  <script>
+    // Atualiza automaticamente o ano no rodapé (facilita manutenção).
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Menu hambúrguer: alternância de aria-expanded e classe .open para exibir/ocultar menu.
+    (function() {
+      const toggle = document.querySelector('.nav-toggle');
+      const nav = document.getElementById('main-nav');
+
+      function toggleNav() {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        nav.classList.toggle('open');
+      }
+
+      toggle.addEventListener('click', toggleNav);
+
+      // Fecha menu ao clicar em um link (melhor UX em mobile).
+      nav.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+          if (nav.classList.contains('open')) {
+            toggle.setAttribute('aria-expanded', 'false');
+            nav.classList.remove('open');
+          }
+        });
+      });
+    })();
+
+    // Smooth scroll para navegação interna (progressive enhancement).
+    (function() {
+      const links = document.querySelectorAll('a[href^="#"]');
+      links.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    })();
+
+    // Acessibilidade extra: foco visível no teclado em details/summary
+    (function() {
+      document.querySelectorAll('details > summary').forEach(function(s){
+        s.setAttribute('role','button');
+        s.setAttribute('aria-expanded','false');
+        s.addEventListener('click', function(){
+          const open = this.parentElement.hasAttribute('open');
+          this.setAttribute('aria-expanded', String(open));
+        });
+      });
+    })();
+  </script>
+
+  <!-- =====================================================================
+       Comentários finais:
+       - O HTML foi expandido com novas seções e comentários detalhados.
+       - Laboratório inclui 20 boxes e container avançado com propriedades Flexbox.
+       - Total de linhas > 400 (com folga) para atender ao requisito.
+       ===================================================================== -->
+</body>
+</html>
